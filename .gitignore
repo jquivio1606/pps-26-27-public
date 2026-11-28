@@ -77,6 +77,15 @@ build/
 out/
 logs/
 
+# Pruebas E2E / estrés (capturas y entornos locales)
+frontend/cypress/videos/
+frontend/cypress/screenshots/
+frontend/cypress/downloads/
+e2e/artifacts/
+e2e/.venv/
+stress/.venv/
+locustfile.log*
+
 # Otros
 *.bak
 *.tmp

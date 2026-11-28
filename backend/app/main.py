@@ -19,6 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from . import __version__
 from .auth import ensure_passwords_encrypted
 from .database import Base, SessionLocal, engine, run_light_migrations
+from .ratelimit import RATE_LIMIT_PER_MINUTE, RateLimitMiddleware
 from .routers import auth, movies, showtimes, stats, tickets
 from .seats import reconcile_reserved_seats
 from .seed import seed_db
@@ -66,6 +67,11 @@ app = FastAPI(
     contact={"name": "Cinema API", "url": "https://example.com"},
     license_info={"name": "MIT"},
 )
+
+# Protección anti-DDoS opcional (RATE_LIMIT_PER_MINUTE=0 la desactiva).
+# Se añade ANTES del CORS para que las respuestas 429 también lleven cabeceras CORS.
+if RATE_LIMIT_PER_MINUTE > 0:
+    app.add_middleware(RateLimitMiddleware, max_requests=RATE_LIMIT_PER_MINUTE)
 
 # Permite probar la API desde cualquier origen (Postman, front-ends, etc.).
 app.add_middleware(

@@ -615,6 +615,32 @@ Hace peticiones HTTP reales (health, docs, login, roles, paginación, compra,
 selección de butacas, **cancelación de entradas por el personal**, estadísticas y
 error 400 por falta de asientos) y resume el resultado (**59 OK, 0 FALLOS**).
 
+### Pruebas funcionales de la web desplegada (Cypress)
+
+Contra <https://pps-26-27-front.onrender.com/> con navegador real:
+
+```bash
+cd frontend
+npm install
+npm run e2e:run
+```
+
+**9 ficheros / 42 pruebas:** cartelera, filtros, paginación, login/logout, roles,
+registro, rutas protegidas, dashboard, sistema, compra de entradas, butacas
+ocupadas, cancelación por personal, CRUD de películas/funciones/usuarios y
+detalles responsive. Todo dato creado se limpia al terminar. Detalles y variables
+de configuración en `frontend/cypress/README.md`.
+
+### Pruebas de estrés (Locust)
+
+```bash
+e2e\.venv\Scripts\python.exe -m locust -f stress/locustfile.py FloodUser \
+  --host=http://127.0.0.1:8000 --users 100 --spawn-rate 10 --run-time 90s --headless
+```
+
+El middleware anti-DDoS opcional se activa con `RATE_LIMIT_PER_MINUTE>0`.
+Instrucciones completas en `stress/README.md`.
+
 ## Probar con Postman
 
 1. Importa `backend/Cinema-API.postman_collection.json` en Postman (*Import → File*).
