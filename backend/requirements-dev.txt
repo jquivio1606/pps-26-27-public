@@ -1,4 +1,4 @@
 -r requirements.txt
-pytest==8.3.4
+pytest==9.2.0
 # httpx ya viene fijado en requirements.txt (no repetirlo aquí: pip no permite
 # instalar dos versiones distintas del mismo paquete).
