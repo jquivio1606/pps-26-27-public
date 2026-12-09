@@ -14,6 +14,10 @@ config.json
 *.ps1
 *.cmd
 *.sh
+!scripts/*.bat
+!scripts/*.ps1
+!scripts/*.cmd
+!scripts/*.sh
 
 # Python
 __pycache__/

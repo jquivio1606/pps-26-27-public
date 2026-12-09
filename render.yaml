@@ -29,8 +29,12 @@ services:
       # la API por el mismo origen (sin CORS ni URL absoluta).
       - key: VITE_API_BASE
         value: "/"
-      - key: DATABASE_URL
-        sync: false
+      # Sin DATABASE_URL la app usa SQLite (backend/cinema.db).
+      # OJO: en Render (plan free) el disco es efimero; los datos se pierden en
+      # redeploy/reinicio/suspension. Para persistencia usa una URL PostgreSQL
+      # externa gratis (Neon/Supabase) en DATABASE_URL.
+      # - key: DATABASE_URL
+      #   sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
