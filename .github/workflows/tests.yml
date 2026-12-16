@@ -119,7 +119,7 @@ jobs:
           exit 1
 
       - name: Ejecutar tests E2E (Cypress)
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           working-directory: frontend
           install: false
